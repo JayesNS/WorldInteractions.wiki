@@ -1,3 +1,6 @@
+### Permission Nodes
+At this stage permission node names are very unstable. They may change from version to version and I cannot guarantee that your old configuration will be compatible with newer versions of plugin.
+
 #### General
 
 Permissions Node | Description
@@ -5,31 +8,37 @@ Permissions Node | Description
 chat | Defines if user should able to chat
 use-beds | User permission to sleep
 
+#### Weapons
+
+Permissions Node | Description
+--- | ---
+throw.* | throwable items | Permission to throw items like eggs, snowballs, etc. | -
+shoot.* | range weapon (bow, crossbow) | Permission to shoot a ranged weapon | -
+
 #### Entities
 
 Permissions Node | Arguments | Description | Notes
 ---|:---:|---|:---:
 interact.* | enitites | Permission to right click actions on entities like shearing or milking cow | Also checks permission to use item in hand
 target-by.* | entities | Permission to be followed by monsters or animals while holding proper food | -
-tame.* | animals | Permission to tame animals such as horses or wolves | -
-breed.* | animals | Checks if player can breed animals of given type | -
-transport.enter.* | mountable animals | Permission to ride on animal | -
 damage.deal.* | entities | Permission to deal damage to entity | Also checks permission to use item in hand
+mob.tame.* | animals | Permission to tame animals such as horses or wolves | -
+mob.breed.* | animals | Checks if player can breed animals of given type | -
+mob.spawn.* | spawn eggs | Permission checked whenever player tries to use spawn egg | -
+mob.ride.* | mountable animals | Permission to ride on animal | -
 
 #### Items
 
 Permissions Node | Arguments | Description | Notes
 ---|:---:|---|:---:
-use.\*.on.\* | items and blocks/entities | Permission to use items specified in configuration on blocks or entities | This permissions is often used with other permissions to check if player can 
-enchant.* | enchantable items | Permission to enchant items | -
-throw.* | throwable items | Permission to throw items like eggs, snowballs, etc. | -
-shoot.* | range weapon (bow, crossbow) | Permission to shoot a ranged weapon | -
-eat.* | edible items | Permission to eat | -
-smelt.* | smeltable items | Permission to smelt or cook item | -
-craft.* | craftable items | Permission to craft items | -
-drop.* | items | Permission to drop item on the ground | -
-pickup.* | items | Permission to pickup items | -
-hold.* | items | Permission to hold item in hand | -
+item.use.\*.on.\* | items and blocks/entities | Permission to use items specified in configuration on blocks or entities | This permissions is often used with other permissions to check if player can 
+item.enchant.* | enchantable items | Permission to enchant items | -
+item.eat.* | edible items | Permission to eat | -
+item.smelt.* | smeltable items | Permission to smelt or cook item | -
+item.craft.* | craftable items | Permission to craft items | -
+item.drop.* | items | Permission to drop item on the ground | -
+item.pickup.* | items | Permission to pickup items | -
+item.hold.* | items | Permission to hold item in hand | -
 
 #### Block related
 
@@ -40,13 +49,12 @@ bucket.empty.* | fluids | Permission to empty buccket full of fluid | Also check
 bucket.fill.* | fluids | Permission to fill bucket with specified fluid | -
 blocks.break.* | blocks | Permission to break blocks | Also checks use of item in hand 
 blocks.place.* | blocks | Permission to place blocks | -
-hanging.break.* | hangings (e.g. paintings, itemframes) | Permission to break hangings | Also check use of item held in hand
-hanging.place.* | hangings (e.g. paintings, itemframes) | Permission to place hangings | -
 
 #### Transport
 
 Permissions Node | Arguments | Description | Notes
 ---|:---:|---|:---:
-transport.break.* | vehicles | Permission to destroy vehicles like boats or minecarts | -
-transport.enter.* | vehicles and mountable animals | Permission to enter vehicles or ride animals | -
-transport.collide.* | vehicles | Permissions to push vehicles | -
+vehicle.break.* | vehicles | Permission to destroy vehicles like boats or minecarts | -
+vehicle.place | vehicles | Permission to place new vehicle | -
+vehicle.enter.* | vehicles | Permission to enter vehicles or ride animals | -
+vehicle.collide.* | vehicles | Permissions to push vehicles | -
