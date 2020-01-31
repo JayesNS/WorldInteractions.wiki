@@ -1,5 +1,6 @@
 ### Permission Nodes
-At this stage permission node names are very unstable. They may change from version to version and I cannot guarantee that your old configuration will be compatible with newer versions of plugin.
+
+At this stage permission node names are very unstable. They may change from version to version and I cannot guarantee that your old configuration will be compatible with newer versions of plugin. 
 
 #### General
 
@@ -16,6 +17,8 @@ throw.* | throwable items | Permission to throw items like eggs, snowballs, etc.
 shoot.* | range weapon (bow, crossbow) | Permission to shoot a ranged weapon | -
 
 #### Entities
+
+Note: Most of entities are grouped into categories. So all fish must be followed with *fish.*, animals with *animal.* and monsters with *monster.*. For example animal.panda, monster.zombie, etc.  
 
 Permissions Node | Arguments | Description | Notes
 ---|:---:|---|:---:
@@ -45,10 +48,10 @@ item.hold.* | items | Permission to hold item in hand | -
 Permissions Node | Arguments | Description | Notes
 ---|:---:|---|:---:
 interact.* | interactable blocks (e.g. craftbenches, furnaces) | Permission to right click interactable blocks like anvils, brewing stand, etc. | Also checks if player can interact blocks with item in hand
-bucket.empty.* | fluids | Permission to empty buccket full of fluid | Also checks if use can place fluid block (blocks.place) 
+bucket.empty.* | fluids | Permission to empty bucket full of fluid | Also checks if use can place fluid block (blocks.place) 
 bucket.fill.* | fluids | Permission to fill bucket with specified fluid | -
-blocks.break.* | blocks | Permission to break blocks | Also checks use of item in hand 
-blocks.place.* | blocks | Permission to place blocks | -
+block.break.* | blocks | Permission to break blocks | Also checks use of item in hand 
+block.place.* | blocks | Permission to place blocks | -
 
 #### Transport
 
@@ -58,3 +61,15 @@ vehicle.break.* | vehicles | Permission to destroy vehicles like boats or mineca
 vehicle.place | vehicles | Permission to place new vehicle | -
 vehicle.enter.* | vehicles | Permission to enter vehicles or ride animals | -
 vehicle.collide.* | vehicles | Permissions to push vehicles | -
+
+### Examples
+```yaml
+# Player is allowed to place every block
+- worldinteractions.block.place.*
+# Allow player to be followed by hostile mobs
+- worldinteractions.target-by.monster.*
+# Disallow damaging passive mobs
+- -worldinteractions.damage.deal.animal.*
+# Allow player interacting with furnaces
+- -worldinteractions.interact.furnace 
+```
